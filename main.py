@@ -13,6 +13,12 @@ for index, row in df.iterrows():
     pdf.cell(w=0, h=12, txt=row["Topic"], align="L", ln=1)
     pdf.line(10, 21, 200, 21)
 
+    # added lines
+    y_axis = 21
+    for i in range(30):
+        y_axis = y_axis + 10
+        pdf.line(x1=10, y1=y_axis, x2=200, y2=y_axis)
+
     # Set the footer
     pdf.ln(265)
     pdf.set_font(family="Times", style="I", size=8)
@@ -21,6 +27,12 @@ for index, row in df.iterrows():
 
     for i in range(row["Pages"] - 1):
         pdf.add_page()
+
+        # added lines
+        y_axis = 21
+        for i in range(30):
+            y_axis = y_axis + 10
+            pdf.line(x1=10, y1=y_axis, x2=200, y2=y_axis)
 
         # Set the footer
         pdf.ln(277)
